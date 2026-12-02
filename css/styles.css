@@ -139,6 +139,20 @@ h2 { font-size: clamp(1.8rem, 5vw, 3.5rem); }
 
 .slide__action { flex: none; }
 
+/* Short landscape screens: put the photo beside the text so it isn't squeezed out. */
+@media (max-height: 520px) and (orientation: landscape) {
+  #dollar-a-day {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: "media text" "media action";
+    align-content: center;
+  }
+  #dollar-a-day .slide__text { grid-area: text; align-self: end; }
+  #dollar-a-day .slide__media { grid-area: media; height: 100%; }
+  #dollar-a-day .slide__action { grid-area: action; align-self: start; }
+}
+
 .donate {
   display: inline-block;
   padding: 0.8rem 2.5rem;
