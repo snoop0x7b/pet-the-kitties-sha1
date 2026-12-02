@@ -190,7 +190,20 @@ h2 { font-size: clamp(1.8rem, 5vw, 3.5rem); }
 .next:hover,
 .next:focus-visible { background: var(--accent-dark); }
 
-:focus-visible { outline: 3px solid var(--mist); outline-offset: 3px; }
+/* Two-tone ring: the dark outline shows on cream, the light halo on navy. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--mist);
+}
+
+/* Very short screens (e.g. 400% zoom): stop snapping and let sections grow so nothing is cut off. */
+@media (max-height: 300px) {
+  html { scroll-snap-type: none; }
+  .slide { height: auto; min-height: 100dvh; overflow: visible; }
+  .slide__media > img { min-height: 8rem; }
+  .brand { position: absolute; }
+}
 
 /* Stands in for a photo that hasn't been added yet. */
 .placeholder {

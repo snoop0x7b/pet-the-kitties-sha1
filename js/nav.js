@@ -25,6 +25,16 @@ function actionForKey(key) {
   return KEY_ACTIONS[key] || null;
 }
 
+/**
+ * Drops focus left on a link in a section we just scrolled away from,
+ * so Enter can't follow a link the visitor can no longer see.
+ */
+function releaseFocus(doc, target) {
+  const active = doc.activeElement;
+  const section = active && active.closest ? active.closest('.slide') : null;
+  if (section && section !== target) active.blur();
+}
+
 function updateButton(button, isLast) {
   button.textContent = isLast ? '▲' : '▼';
   button.setAttribute('aria-label', isLast ? 'Back to top' : 'Next section');
@@ -36,7 +46,11 @@ function initNav(doc) {
   const button = doc.querySelector('.next');
   let current = 0;
 
-  const goTo = (action) => sections[targetIndex(current, sections.length, action)].scrollIntoView();
+  const goTo = (action) => {
+    const target = sections[targetIndex(current, sections.length, action)];
+    releaseFocus(doc, target);
+    target.scrollIntoView();
+  };
 
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -57,4 +71,4 @@ function initNav(doc) {
   button.addEventListener('click', () => goTo('button'));
 }
 
-if (typeof module !== 'undefined') module.exports = { targetIndex, actionForKey, initNav };
+if (typeof module !== 'undefined') module.exports = { targetIndex, actionForKey, releaseFocus, initNav };
