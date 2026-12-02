@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { targetIndex, actionForKey } = require('../js/nav.js');
+const { targetIndex, actionForKey } = require('../site/js/nav.js');
 
 test('next and prev clamp', () => {
   assert.strictEqual(targetIndex(0, 13, 'prev'), 0);
@@ -24,7 +24,7 @@ test('keys map to actions', () => {
   assert.strictEqual(actionForKey('a'), null);
 });
 
-const { releaseFocus } = require('../js/nav.js');
+const { releaseFocus } = require('../site/js/nav.js');
 
 // activeIn: 'other' section, 'target' section, or 'none' (e.g. the fixed ▼ button).
 function fakeFocus(activeIn) {

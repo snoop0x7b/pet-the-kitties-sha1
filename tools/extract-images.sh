@@ -10,7 +10,7 @@ if [[ $# -ne 1 || ! -f "$1" ]]; then
 fi
 
 DECK="$1"
-OUT="$(cd "$(dirname "$0")/.." && pwd)/images"
+OUT="$(cd "$(dirname "$0")/.." && pwd)/site/images"
 COMMONS_URL="https://commons.wikimedia.org/wiki/Special:FilePath/SarahMclachlanJLC2005.jpg"
 
 # deck media file : site file name [: degrees to rotate]

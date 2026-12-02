@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', 'site');
 const readPage = () => fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const squash = (text) => text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase();
 

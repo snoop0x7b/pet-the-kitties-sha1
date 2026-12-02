@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { initPlaceholders } = require('../js/placeholders.js');
+const { initPlaceholders } = require('../site/js/placeholders.js');
 
 function fakeImage({ complete, naturalWidth, alt }) {
   const listeners = {};

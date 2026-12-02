@@ -4,7 +4,7 @@ A one-page satirical charity site, built from the "Pet the Kitties" deck. Plain 
 
 ## Viewing the site
 
-Open `index.html` in a browser. Scroll, swipe, use the arrow or Page Up/Down keys, or click ▼ to move between sections.
+Open `site/index.html` in a browser. Scroll, swipe, use the arrow or Page Up/Down keys, or click ▼ to move between sections.
 
 ## Updating the photos
 
@@ -18,7 +18,16 @@ This needs `unzip`, `curl` and ImageMagick (`magick`). It resizes every photo to
 
 ## Donation links
 
-The Donate button opens a random organization from `DONATION_LINKS` in `js/donate.js`. Edit that list to add or remove shelters and zoos.
+The Donate button opens a random organization from `DONATION_LINKS` in `site/js/donate.js`. Edit that list to add or remove shelters and zoos.
+
+## Deploying
+
+Everything the site serves lives in `site/`. On Cloudflare Pages, connect this repo with:
+
+- Framework preset: None
+- Build command: none
+- Build output directory: `site`
+- Production branch: `main`
 
 ## Tests
 

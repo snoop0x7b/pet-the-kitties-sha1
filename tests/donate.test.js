@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { DONATION_LINKS, pickDonation } = require('../js/donate.js');
+const { DONATION_LINKS, pickDonation } = require('../site/js/donate.js');
 
 const SPEC_LINKS = [
   'https://www.pinelandsunleashedrescueco.org/give-1',
@@ -25,7 +25,7 @@ test('every link is https', () => {
 });
 
 test('default href is a list member', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'site', 'index.html'), 'utf8');
   const anchor = html.match(/<a[^>]*class="donate"[^>]*>/)[0];
   assert.ok(DONATION_LINKS.includes(anchor.match(/href="([^"]+)"/)[1]));
   assert.match(anchor, /target="_blank"/);

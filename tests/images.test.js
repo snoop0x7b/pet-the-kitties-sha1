@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
-const IMAGES = path.join(__dirname, '..', 'images');
+const IMAGES = path.join(__dirname, '..', 'site', 'images');
 
 const numbered = (prefix, count) =>
   Array.from({ length: count }, (_, i) => `${prefix}-${i + 1}.jpg`);
