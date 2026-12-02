@@ -26,7 +26,8 @@ Everything the site serves lives in `site/`. On Cloudflare Pages, connect this r
 
 - Framework preset: None
 - Build command: none
-- Build output directory: `site`
+- Root directory (advanced): `site`
+- Build output directory: leave empty
 - Production branch: `main`
 
 ## Tests
