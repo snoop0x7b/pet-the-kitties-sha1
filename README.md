@@ -37,3 +37,5 @@ node --test 'tests/*.test.js'
 ```
 
 Requires Node 20 or newer, plus ImageMagick for the image tests.
+
+Test.
